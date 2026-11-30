@@ -10,7 +10,7 @@ import '../helper/auth_errors.dart';
 void main() {
   late GoogleSignIn googleSignIn;
   late SupabaseClient supabaseClient;
-  late AppGoogleService appGoogleService;
+  late AuthService authService;
   late MockGoogleAuthentication authentication;
   late MockGoogleSignAccount account;
   late MockGoTrueClient mockGoTrueClient;
@@ -19,7 +19,7 @@ void main() {
     supabaseClient = MockSupaBaseClient();
     account = MockGoogleSignAccount();
     authentication = MockGoogleAuthentication();
-    appGoogleService = AppGoogleService(googleSignIn, supabaseClient);
+    authService = AuthService(googleSignIn, supabaseClient);
     mockGoTrueClient = MockGoTrueClient();
   });
   void stub(String token) {
@@ -31,13 +31,13 @@ void main() {
   group('gettoken', () {
     test('gettoken : success', () async {
       stub(AuthTest.token);
-      final result = await appGoogleService.gettoken();
+      final result = await authService.gettoken();
       expect(result.data, AuthTest.token);
     });
 
     test('gettoken : failure', () async {
       stub('');
-      final result = await appGoogleService.gettoken();
+      final result = await authService.gettoken();
       expect(result.error, isNotEmpty);
     });
   });
@@ -52,15 +52,15 @@ void main() {
           idToken: AuthTest.token,
         ),
       ).thenAnswer((_) async => MockAuthResponse());
-      final result = await appGoogleService.signIn();
-     
+      final result = await authService.signIn();
+
       expect(result.data, isNotNull);
     });
     test('signIn : token failure', () async {
       stub('');
-     
-      final result = await appGoogleService.signIn();
-     
+
+      final result = await authService.signIn();
+
       expect(result.error, isNotEmpty);
     });
     test('signIn : wrong token', () async {
@@ -72,8 +72,48 @@ void main() {
           idToken: AuthTest.token,
         ),
       ).thenThrow((_) async => Result.failure('Wrong token'));
-      final result = await appGoogleService.signIn();
-     
+      final result = await authService.signIn();
+
+      expect(result.error, isNotNull);
+    });
+  });
+
+  group('verify', () {
+    test('if internet available and session exists', () async {
+      stub(AuthTest.token);
+      when(() => supabaseClient.auth).thenReturn(mockGoTrueClient);
+      when(
+        () => mockGoTrueClient.getSession(),
+      ).thenAnswer((_) async => MockSession());
+
+      final result = await authService.verify();
+      expect(result.data, true);
+    });
+
+    test('if internet available and session wont exists', () async {
+      stub(AuthTest.token);
+      when(() => supabaseClient.auth).thenReturn(mockGoTrueClient);
+      when(() => mockGoTrueClient.getSession()).thenAnswer((_) async => null);
+
+      final result = await authService.verify();
+      expect(result.error, isNotNull);
+    });
+
+    test('if internet not available and session exists', () async {
+      stub(AuthTest.token);
+      when(() => supabaseClient.auth).thenReturn(mockGoTrueClient);
+      when(() => mockGoTrueClient.getSession()).thenThrow('no internet');
+      when(() => mockGoTrueClient.currentSession).thenReturn(MockSession());
+      final result = await authService.verify();
+      expect(result.data, true);
+    });
+
+    test('if internet not available and session wont exists', () async {
+      stub(AuthTest.token);
+      when(() => supabaseClient.auth).thenReturn(mockGoTrueClient);
+      when(() => mockGoTrueClient.getSession()).thenThrow('no internet');
+      when(() => mockGoTrueClient.currentSession).thenReturn(null);
+      final result = await authService.verify();
       expect(result.error, isNotNull);
     });
   });
@@ -91,3 +131,5 @@ class MockGoogleAuthentication extends Mock
 class MockGoTrueClient extends Mock implements GoTrueClient {}
 
 class MockAuthResponse extends Mock implements AuthResponse {}
+
+class MockSession extends Mock implements Session {}
