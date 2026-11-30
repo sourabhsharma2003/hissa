@@ -2,10 +2,10 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hissa/src/core/result_wrapper/result_wrapper.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-class AppGoogleService {
+class AuthService {
   final GoogleSignIn googleSignIn;
   final SupabaseClient supabaseClient;
-  const AppGoogleService(this.googleSignIn, this.supabaseClient);
+  const AuthService(this.googleSignIn, this.supabaseClient);
 
   Future<Result<String?>> gettoken() async {
     try {
@@ -24,7 +24,7 @@ class AppGoogleService {
     try {
       final result = await gettoken();
       if (result.failure) {
-       return  Result.failure(result.error);
+        return Result.failure(result.error);
       }
 
       AuthResponse response = await supabaseClient.auth.signInWithIdToken(
@@ -35,6 +35,30 @@ class AppGoogleService {
       return Result.success(response);
     } catch (e) {
       return Result.failure(e.toString());
+    }
+  }
+
+  Future<Result<bool>> verify() async {
+    final offlineSession = supabaseClient.auth.currentSession;
+    try {
+      final session = await supabaseClient.auth.getSession();
+      if (session == null) {
+        
+        if (offlineSession == null) {
+          return Result.failure('No user logged in');
+        }
+        return Result.success(true);
+      }
+      return Result.success(true);
+
+     
+    } catch (e) {
+       
+        if (offlineSession == null) {
+          return Result.failure('No user logged in');
+        }
+        return Result.success(true);
+     
     }
   }
 }
