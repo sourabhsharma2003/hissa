@@ -45,7 +45,7 @@ class AuthService {
       if (session == null) {
         
         if (offlineSession == null) {
-          return Result.failure('No user logged in');
+          return Result.success(false);
         }
         return Result.success(true);
       }
@@ -54,10 +54,10 @@ class AuthService {
      
     } catch (e) {
        
-        if (offlineSession == null) {
-          return Result.failure('No user logged in');
+        if (offlineSession != null) {
+          return Result.success(true);
         }
-        return Result.success(true);
+        return Result.failure(e.toString());
      
     }
   }
