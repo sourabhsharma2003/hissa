@@ -80,7 +80,7 @@ void main() {
 
   group('verify', () {
     test('if internet available and session exists', () async {
-      stub(AuthTest.token);
+     
       when(() => supabaseClient.auth).thenReturn(mockGoTrueClient);
       when(
         () => mockGoTrueClient.getSession(),
@@ -91,16 +91,15 @@ void main() {
     });
 
     test('if internet available and session wont exists', () async {
-      stub(AuthTest.token);
+     
       when(() => supabaseClient.auth).thenReturn(mockGoTrueClient);
       when(() => mockGoTrueClient.getSession()).thenAnswer((_) async => null);
 
       final result = await authService.verify();
-      expect(result.error, isNotNull);
+      expect(result.data, false);
     });
 
     test('if internet not available and session exists', () async {
-      stub(AuthTest.token);
       when(() => supabaseClient.auth).thenReturn(mockGoTrueClient);
       when(() => mockGoTrueClient.getSession()).thenThrow('no internet');
       when(() => mockGoTrueClient.currentSession).thenReturn(MockSession());
