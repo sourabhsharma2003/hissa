@@ -7,8 +7,14 @@ environment:
   sdk: ^3.12.2
 
 dependencies:
+  bloc_test: ^10.0.1
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.2
+  get_it: ^9.3.0
+  google_sign_in: ^7.2.0
+  mocktail: ^1.0.5
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:
