@@ -1,12 +1,20 @@
-abstract class AuthStates {}
+sealed class AuthStates {
+  const AuthStates();
+}
 
-class AuthInitial extends AuthStates {}
+class AuthInitial extends AuthStates {
+  const AuthInitial();
+}
 
-class Authenticating extends AuthStates {}
+class Authenticating extends AuthStates {
+  const Authenticating();
+}
 
-class Authenticated extends AuthStates {}
+class Authenticated extends AuthStates {
+  const Authenticated();
+}
 
 class AuthError extends AuthStates {
   final String? error;
-   AuthError(this.error);
+  const AuthError(this.error);
 }
