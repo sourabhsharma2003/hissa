@@ -4,5 +4,5 @@ import 'package:hissa/src/features/auth/di/auth_di.dart';
 final sl = GetIt.instance;
 
 Future<void> initDependency() async {
-  authDi();
+  await authDi();
 }
