@@ -1,0 +1,7 @@
+abstract class AppString {
+  static const appName = 'Hissa';
+  static const authheading = 'Grow Together';
+  static const authSubheading =
+      'Find the right business partners and build something bigger';
+  static const googleButton = 'Continue with Google';
+}
