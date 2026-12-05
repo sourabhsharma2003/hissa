@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-abstract class NavigationHelper {
+mixin class NavigationHelper {
   static void help(BuildContext context, Widget yourScreen) {
     Navigator.push(
       context,
