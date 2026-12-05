@@ -1,14 +1,16 @@
-class Result<T> {
-  final T? data;
-  final String? error;
-  Result._(this.data, this.error);
+sealed class Result<T> {
+  const Result();
 
-  factory Result.success(T? result) {
-    return Result._(result, null);
-  }
-  factory Result.failure(String? error) {
-    return Result._(null, error);
-  }
-  bool get success => error == null && data != null;
-  bool get failure => data == null && error != null;
+  bool get success => this is Success<T>;
+  bool get failure => this is Failure<T>;
+}
+
+final class Success<T> extends Result<T> {
+  final T data;
+  const Success(this.data);
+}
+
+final class Failure<T> extends Result<T> {
+  final String error;
+  const Failure(this.error);
 }
