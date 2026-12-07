@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:hissa/src/core/app_string/app_string.dart';
+import 'package:hissa/src/core/constant/app_string/app_string.dart';
+import 'package:hissa/src/core/di/service_locator.dart';
 import 'package:hissa/src/features/auth/presentation/assets/auth_assets.dart';
+import 'package:hissa/src/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:hissa/src/features/auth/presentation/key/auth_widget_keys.dart';
 import 'package:hissa/src/features/auth/presentation/widgets/clickable_text.dart';
 import 'package:hissa/src/features/auth/presentation/widgets/logo_button.dart';
 import 'package:hissa/src/features/auth/presentation/widgets/logo.dart';
@@ -36,7 +39,10 @@ class AuthScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(left: 10, right: 10, top: 20),
       child: LogoButton(
-        onTap: () {},
+        key: AuthWidgetKeys.googleSigninButton,
+        onTap: () {
+          sl<AuthCubit>().signIn();
+        },
         height: 40,
         width: 240,
         logoheight: 20,
