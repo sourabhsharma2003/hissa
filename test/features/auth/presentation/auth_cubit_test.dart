@@ -19,7 +19,7 @@ void main() {
 
   test('Cubit: initial state', () {
     final cubit = AuthCubit(useCase);
-    expect(cubit.state, isA<AuthInitial>());
+    expect(cubit.state.authPageState, AuthPageState.initial);
   });
 
   group('Cubit: Login states', () {
@@ -32,7 +32,16 @@ void main() {
         ).thenAnswer((_) async => Result.success(MockAuthResponse()));
       },
       act: (cubit) => cubit.signIn(),
-      expect: () => [isA<Authenticating>(), isA<Authenticated>()],
+      expect: () => [
+        const AuthState(
+          authPageState: AuthPageState.authenticating,
+          error: null,
+        ),
+        const AuthState(
+          authPageState: AuthPageState.authenticated,
+          error: null,
+        ),
+      ],
     );
 
     blocTest(
@@ -44,7 +53,10 @@ void main() {
         ).thenAnswer((_) async => Result.failure('fail'));
       },
       act: (cubit) => cubit.signIn(),
-      expect: () => [isA<Authenticating>(), isA<AuthError>()],
+      expect: () => [
+        AuthState(authPageState: AuthPageState.authenticating, error: null),
+        AuthState(authPageState: AuthPageState.initial, error: 'fail'),
+      ],
     );
   });
 
@@ -56,7 +68,10 @@ void main() {
       setUp: () => when(
         () => repo.verify(),
       ).thenAnswer((_) async => Result.success(false)),
-      expect: () => [isA<Authenticating>(), isA<AuthInitial>()],
+      expect: () => [
+        AuthState(authPageState: AuthPageState.authenticating, error: null),
+        AuthState(authPageState: AuthPageState.initial, error: null),
+      ],
     );
 
     blocTest(
@@ -66,7 +81,10 @@ void main() {
       setUp: () => when(
         () => repo.verify(),
       ).thenAnswer((_) async => Result.success(true)),
-      expect: () => [isA<Authenticating>(), isA<Authenticated>()],
+      expect: () => [
+        AuthState(authPageState: AuthPageState.authenticating, error: null),
+        AuthState(authPageState: AuthPageState.authenticated, error: null),
+      ],
     );
 
     blocTest(
@@ -76,7 +94,13 @@ void main() {
       setUp: () => when(
         () => repo.verify(),
       ).thenAnswer((_) async => Result.failure('test error')),
-      expect: () => [isA<Authenticating>(), isA<AuthError>()],
+      expect: () => [
+        AuthState(authPageState: AuthPageState.authenticating, error: null),
+        AuthState(
+          authPageState: AuthPageState.initial,
+          error: 'test error',
+        ),
+      ],
     );
   });
 }

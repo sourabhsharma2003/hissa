@@ -1,20 +1,25 @@
-sealed class AuthStates {
-  const AuthStates();
-}
-
-class AuthInitial extends AuthStates {
-  const AuthInitial();
-}
-
-class Authenticating extends AuthStates {
-  const Authenticating();
-}
-
-class Authenticated extends AuthStates {
-  const Authenticated();
-}
-
-class AuthError extends AuthStates {
+class AuthState {
   final String? error;
-  const AuthError(this.error);
+  final AuthPageState authPageState;
+  const AuthState({this.authPageState = AuthPageState.initial, this.error});
+
+  AuthState copyWith({String? error, AuthPageState? authPageState}) {
+    return AuthState(
+      authPageState: authPageState ?? this.authPageState,
+      error: error ?? this.error,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is AuthState &&
+        other.authPageState == authPageState &&
+        other.error == error;
+  }
+
+  @override
+  int get hashCode => Object.hash(authPageState, error);
 }
+
+enum AuthPageState { initial, authenticating, authenticated }
