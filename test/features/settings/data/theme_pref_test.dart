@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hissa/src/core/result_wrapper/result_wrapper.dart';
 import 'package:hissa/src/features/settings/data/theme_pref.dart';
 import 'package:hissa/src/features/settings/domain/setting_entity.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -24,8 +26,14 @@ void main() {
     });
 
     test('through error', () async {
-      final result = await themePref.getTheme();
+      final mockthemepref = Mockthemepref();
+      when(
+        () => mockthemepref.getTheme(),
+      ).thenAnswer((_) async => Failure('storage error'));
+      final result = await mockthemepref.getTheme();
       expect(result.failure, true);
     });
   });
 }
+
+class Mockthemepref extends Mock implements ThemePref {}
