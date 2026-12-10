@@ -13,7 +13,7 @@ abstract class AppTheme {
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColor.primary,
-      brightness: Brightness.light,
+      brightness: Brightness.dark,
     ),
   );
 }
