@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hissa/src/core/constant/app_color/app_color.dart';
+import 'package:hissa/src/core/theme/app_color.dart';
 
 abstract class AppTheme {
   static final light = ThemeData(
@@ -13,7 +13,7 @@ abstract class AppTheme {
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColor.primary,
-      brightness: Brightness.dark,
+      brightness: Brightness.light,
     ),
   );
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:hissa/src/core/constant/app_string/app_string.dart';
 import 'package:hissa/src/core/di/service_locator.dart';
 import 'package:hissa/src/features/auth/presentation/assets/auth_assets.dart';
+import 'package:hissa/src/features/auth/presentation/constant/auth_string.dart';
 import 'package:hissa/src/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:hissa/src/features/auth/presentation/key/auth_widget_keys.dart';
 import 'package:hissa/src/features/auth/presentation/widgets/clickable_text.dart';
@@ -47,7 +47,7 @@ class AuthScreen extends StatelessWidget {
         width: 240,
         logoheight: 20,
         logopath: AuthAssets.google_logo,
-        text: text(text: AppString.googleButton, size: 11, color: Colors.black),
+        text: text(text: AuthString.googleButton, size: 11, color: Colors.black),
       ),
     );
   }
@@ -56,7 +56,7 @@ class AuthScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: ClickableText(
-        primaryText: AppString.byContinue,
+        primaryText: AuthString.byContinue,
         middleText: 'and ',
         ontapprimary: () {
           LegalNavigation.toterm(context);
@@ -79,10 +79,10 @@ class AuthScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               image(path: AuthAssets.logo, height: 100),
-              text(text: AppString.appName, size: 40),
-              text(text: AppString.authheading, size: 25),
+              text(text: AuthString.appName, size: 40),
+              text(text: AuthString.authheading, size: 25),
               text(
-                text: AppString.authSubheading,
+                text: AuthString.authSubheading,
                 size: 12,
                 bold: FontWeight.normal,
               ),

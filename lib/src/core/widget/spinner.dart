@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hissa/src/core/constant/app_color/app_color.dart';
+import 'package:hissa/src/core/theme/app_color.dart';
 
 class LoadingSpinner extends StatelessWidget {
   const LoadingSpinner({super.key});
