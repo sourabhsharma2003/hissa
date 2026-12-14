@@ -6,3 +6,4 @@ abstract class AuthString {
   static const googleButton = 'Continue with Google';
   static const byContinue = 'By continuing, you agree to our';
 }
+//recover
