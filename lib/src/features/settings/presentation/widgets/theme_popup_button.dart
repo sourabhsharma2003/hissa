@@ -27,10 +27,13 @@ class _ThemePopupButtonState<T> extends State<ThemePopupButton> {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton(
+      clipBehavior: .antiAlias,
+      style: ButtonStyle(shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(const Radius.circular(7))))),
+      padding:const EdgeInsets.all(2),
       itemBuilder: (context) => widget.entryItems,
       icon: SizedBox(
         width: 60,
-        child: Row(
+        child: Row(mainAxisAlignment: .spaceBetween,
           children: [
             Text(value),
             Icon(isopen ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down),
@@ -51,13 +54,13 @@ class _ThemePopupButtonState<T> extends State<ThemePopupButton> {
       }),
       offset: Offset(5, 16),
       shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(20)),
+        borderRadius: const BorderRadius.all(Radius.circular(30)),
       ),
       popUpAnimationStyle: AnimationStyle(
         curve: Curves.easeOut,
         duration: Duration(milliseconds: 500),
       ),
-      borderRadius: const BorderRadius.all(Radius.circular(0)),
+      
     );
   }
 }
