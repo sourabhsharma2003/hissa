@@ -19,7 +19,7 @@ class SettingScreen extends StatelessWidget {
     Key? key,
   }) {
     return Padding(
-      padding: const EdgeInsets.all(3.0),
+     padding: const EdgeInsets.all(3.0),
       child: SettingsTile(
         key: key,
         onTap: ontap,
@@ -38,7 +38,7 @@ class SettingScreen extends StatelessWidget {
         actions: [],
         title: Text('Settings', style: context.text.bodyLarge),
       ),
-      body: Column(
+      body:SingleChildScrollView(child: Column(
         children: [
           tile(
             context,
@@ -74,6 +74,6 @@ class SettingScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

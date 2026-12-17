@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hissa/src/core/theme/app_color.dart';
 
 class ThemePopupButton extends StatefulWidget {
   final List<PopupMenuItem> entryItems;
@@ -26,20 +27,19 @@ class _ThemePopupButtonState<T> extends State<ThemePopupButton> {
 
   @override
   Widget build(BuildContext context) {
-    return PopupMenuButton(
+    return Material( clipBehavior: .antiAlias,
+    color: context.colors.surfaceContainer,
+      borderRadius: BorderRadius.all(const Radius.circular(7)),
+      child:  PopupMenuButton(
+      style: ButtonStyle(
+  
+
+ 
+),
       clipBehavior: .antiAlias,
-      style: ButtonStyle(shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(const Radius.circular(7))))),
+      
       padding:const EdgeInsets.all(2),
       itemBuilder: (context) => widget.entryItems,
-      icon: SizedBox(
-        width: 60,
-        child: Row(mainAxisAlignment: .spaceBetween,
-          children: [
-            Text(value),
-            Icon(isopen ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down),
-          ],
-        ),
-      ),
       onSelected: (t) {
         changeiconName(t);
         widget.onSelected?.call(t);
@@ -60,7 +60,14 @@ class _ThemePopupButtonState<T> extends State<ThemePopupButton> {
         curve: Curves.easeOut,
         duration: Duration(milliseconds: 500),
       ),
+      child:  Row(mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(value),
+            Icon(isopen ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down),
+          ],
+        
+      ),
       
-    );
+    ));
   }
 }
