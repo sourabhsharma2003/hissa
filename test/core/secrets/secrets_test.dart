@@ -11,3 +11,7 @@ void main() {
     expect(Secrets.web_client_id,isNotEmpty);
   });
 }
+// Dont worry
+// This test only pass after 
+// You configure your secrets 
+// on path lib\src\core\secrets\-> here <-

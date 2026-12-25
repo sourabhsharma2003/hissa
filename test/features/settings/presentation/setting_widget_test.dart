@@ -34,7 +34,7 @@ void main() {
     sl.popScope();
   });
 
-  group('settings', () {
+  group('settings widget', () {
     testWidgets('theme toggle test', (tester) async {
       when(() => repo.verify()).thenAnswer((_) async => Result.success(true));
       when(() => settingRepo.getTheme()).thenAnswer(
