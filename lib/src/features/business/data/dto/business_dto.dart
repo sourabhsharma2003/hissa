@@ -6,16 +6,18 @@ class BusinessDto {
   final String id;
   final String currentUserId;
   final String businessName;
-  final List<String> partnersProfile;
+  final List<String> partnersProfiles;
   final String totalEarned;
   final String totalInvested;
+  final DateTime createdAt;
   const BusinessDto({
     required this.id,
     required this.currentUserId,
     required this.businessName,
-    required this.partnersProfile,
+    required this.partnersProfiles,
     required this.totalEarned,
     required this.totalInvested,
+    required this.createdAt
   });
 
   factory BusinessDto.fromjson(Map<String, dynamic> data) {
@@ -23,9 +25,10 @@ class BusinessDto {
       id: data['id'],
       currentUserId: data['currentUserId'],
       businessName: data['businessName'],
-      partnersProfile: jsonDecode(data['partnersProfile']),
+      partnersProfiles: List<String>.from( jsonDecode(data['partnersProfiles'])),
       totalEarned: data['totalEarned'],
       totalInvested: data['totalInvested'],
+      createdAt: DateTime.parse( data['createdAt']).toUtc()
     );
   }
 
@@ -34,9 +37,10 @@ class BusinessDto {
       'id': id,
       'currentUserId': currentUserId,
       "businessName": businessName,
-      "partnersProfile": jsonEncode(partnersProfile),
+      "partnersProfiles": jsonEncode(partnersProfiles),
       'totalEarned': totalEarned,
       'totalInvested': totalInvested,
+      'createdAt':createdAt.toIso8601String()
     };
   }
 
@@ -45,9 +49,10 @@ class BusinessDto {
       id: entity.id,
       currentUserId: entity.currentUserId,
       businessName: entity.businessName,
-      partnersProfile: entity.partnersProfile,
+      partnersProfiles: entity.partnersProfiles,
       totalEarned: entity.totalEarned,
       totalInvested: entity.totalInvested,
+      createdAt: entity.createdAt
     );
   }
 
@@ -56,9 +61,10 @@ class BusinessDto {
       id: id,
       currentUserId: currentUserId,
       businessName: businessName,
-      partnersProfile: partnersProfile,
+      partnersProfiles: partnersProfiles,
       totalEarned: totalEarned,
       totalInvested: totalInvested,
+      createdAt: createdAt
     );
   }
 }

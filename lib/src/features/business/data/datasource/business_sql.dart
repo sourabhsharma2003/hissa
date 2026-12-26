@@ -3,7 +3,8 @@ abstract class BusinessSql {
   id TEXT NOT NULL PRIMARY KEY,
   currentUserId TEXT NOT NULL,
   businessName TEXT NOT NULL,
-  partnersProfile TEXT NOT NULL,
+  partnersProfiles TEXT NOT NULL,
+  createdAt TEXT NOT NULL,
   totalEarned TEXT NOT NULL,
   totalInvested TEXT NOT NULL) ''';
 
