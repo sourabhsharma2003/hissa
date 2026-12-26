@@ -22,22 +22,22 @@ class BusinessLocalDatasource {
   Future<Result<List<BusinessDto>>> getbusiness() async {
     try {
       final result = await database.query('business');
-      final business = result
-          .map((data) => BusinessDto.fromjson(data))
-          .toList();
+     
+      final business = result.map((data) => BusinessDto.fromjson(data)).toList();
+
       return Result.success(business);
     } catch (e) {
       return Result.failure(e.toString());
     }
   }
 
-  Future<Result<void>> updatebusinesName(BusinessDto business) async {
+  Future<Result<void>> updatebusinesName(String id, String newName) async {
     try {
       await database.update(
         'business',
-        business.toJson(),
+        {'businessName': newName},
         where: 'id=?',
-        whereArgs: [business.id],
+        whereArgs: [id],
       );
       return Result.success(null);
     } catch (e) {
