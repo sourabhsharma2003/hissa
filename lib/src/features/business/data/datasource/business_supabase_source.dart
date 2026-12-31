@@ -10,11 +10,12 @@ class BusinessSupabaseSource {
 
   Future<Result<void>> create(BusinessDto business) async {
     try {
-      await supabase.from('business').insert(business.toJson()).select();
+      await supabase.from('business').insert(business.toJson());
       return Result.success(null);
     } on SocketException {
       return Result.failure(
         "Couldn't reach the server. Check your connection and try again.",
+        status: Status.socketfailure,
       );
     } catch (e) {
       return Result.failure(e.toString());
@@ -31,21 +32,27 @@ class BusinessSupabaseSource {
           .map((data) => BusinessDto.fromjson(data))
           .toList();
       return Result.success(businesses);
+    } on SocketException {
+      return Result.failure(
+        "Couldn't reach the server. Check your connection and try again.",
+        status: Status.socketfailure,
+      );
     } catch (e) {
       return Result.failure(e.toString());
     }
   }
 
-  Future<Result<void>> updatebusinessName(String id,String name) async {
+  Future<Result<void>> updatebusinessName(String id, String name) async {
     try {
       await supabase
           .from('business')
-          .update({'businessName':name})
+          .update({'businessName': name})
           .eq('id', id);
       return Result.success(null);
     } on SocketException {
       return Result.failure(
         "Couldn't reach the server. Check your connection and try again.",
+        status: Status.socketfailure,
       );
     } catch (e) {
       return Result.failure(e.toString());
@@ -59,6 +66,7 @@ class BusinessSupabaseSource {
     } on SocketException {
       return Result.failure(
         "Couldn't reach the server. Check your connection and try again.",
+        status: Status.socketfailure,
       );
     } catch (e) {
       return Result.failure(e.toString());
