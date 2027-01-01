@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hissa/src/core/result_wrapper/result_wrapper.dart';
 import 'package:hissa/src/features/business/data/datasource/business_supabase_source.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -39,7 +41,6 @@ void main() {
       when(
         () => supabaseQueryBuilder.select(),
       ).thenAnswer((_) => postgrestFilterBuilder);
-      
 
       final result = await businessSupabaseSource.getbusiness();
 
@@ -70,6 +71,73 @@ void main() {
 
       final result = await businessSupabaseSource.deletebusiness('id');
       expect(result.success, true);
+    });
+  });
+
+  group('Error test: supabase business', () {
+    test('create business test : unknown error', () async {
+      when(
+        () => supabaseClient.from('business'),
+      ).thenThrow(PostgrestException(message: 'unknown error'));
+      final result = await businessSupabaseSource.create(business);
+      expect(result.status, Status.failure);
+      expect(result.failure, true);
+    });
+    test('create business test : socket error', () async {
+      when(
+        () => supabaseClient.from('business'),
+      ).thenThrow(SocketException( 'unknown error'));
+      final result = await businessSupabaseSource.create(business);
+      expect(result.status, Status.socketfailure);
+      expect(result.failure, true);
+    });
+    test('get business test : unknown error', () async {
+      when(
+        () => supabaseClient.from('business'),
+      ).thenThrow(PostgrestException(message:  'unkown error'));
+      final result = await businessSupabaseSource.getbusiness();
+      expect(result.status, Status.failure);
+      expect(result.failure, true);
+    });
+    test('get business test : socket error', () async {
+      when(
+        () => supabaseClient.from('business'),
+      ).thenThrow(SocketException( 'unknown error'));
+      final result = await businessSupabaseSource.getbusiness();
+      expect(result.status, Status.socketfailure);
+      expect(result.failure, true);
+    });
+    test('update business name : unknown error', () async {
+      when(
+        () => supabaseClient.from('business'),
+      ).thenThrow(Exception( 'unkown error'));
+      final result = await businessSupabaseSource.updatebusinessName('454','newname');
+      expect(result.status, Status.failure);
+      expect(result.failure, true);
+    });
+    test('update business test : socket error', () async {
+      when(
+        () => supabaseClient.from('business'),
+      ).thenThrow(SocketException( 'unkown error'));
+      final result = await businessSupabaseSource.updatebusinessName('515','newname');
+      expect(result.status, Status.socketfailure);
+      expect(result.failure, true);
+    });
+    test('delete business : unknown error', () async {
+      when(
+        () => supabaseClient.from('business'),
+      ).thenThrow(Exception( 'unkown error'));
+      final result = await businessSupabaseSource.deletebusiness('id');
+      expect(result.status, Status.failure);
+      expect(result.failure, true);
+    });
+    test('update business name : unknown error', () async {
+      when(
+        () => supabaseClient.from('business'),
+      ).thenThrow(SocketException( 'unkown error'));
+      final result = await businessSupabaseSource.deletebusiness('id');
+      expect(result.status, Status.socketfailure);
+      expect(result.failure, true);
     });
   });
 }
